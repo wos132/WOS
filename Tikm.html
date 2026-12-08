@@ -2,246 +2,235 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkulator wyników testu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wyniki testu</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
     
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f2f2f7;
+      color: #000;
+      line-height: 1.4;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      max-width: 430px;
+      margin: 0 auto;
+      position: relative;
     }
     
+    /* Status bar */
     .status-bar {
       background: #fff;
-      padding: 8px 16px;
+      padding: 12px 18px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      font-weight: 500;
-      border-bottom: 1px solid #e0e0e0;
-    }
-    
-    .status-bar .time {
+      font-size: 15px;
       font-weight: 600;
+      letter-spacing: -0.3px;
     }
     
-    .status-bar .icons {
+    .status-bar .right {
       display: flex;
-      gap: 6px;
       align-items: center;
-      font-size: 12px;
-    }
-    
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #fff;
-      flex: 1;
-      width: 100%;
-      box-shadow: 0 0 20px rgba(0,0,0,0.08);
-    }
-    
-    .ad-banner {
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-      padding: 16px;
-      border-bottom: 1px solid #dee2e6;
-      text-align: center;
+      gap: 5px;
       font-size: 13px;
-      color: #6c757d;
+      font-weight: 500;
     }
     
-    .ad-banner .promo {
+    /* Top promo ad - Bosch style */
+    .top-ad {
+      background: #fff;
+      padding: 12px 14px 16px;
+      border-bottom: 1px solid #e5e5ea;
+    }
+    
+    .top-ad-inner {
       background: #fff;
       border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
       display: flex;
-      gap: 12px;
-      align-items: center;
-      text-align: left;
+      position: relative;
     }
     
-    .ad-banner .promo-text {
+    .top-ad-left {
       flex: 1;
+      padding: 14px 12px 14px 14px;
     }
     
-    .ad-banner .promo-text h3 {
-      font-size: 15px;
-      color: #212529;
-      margin-bottom: 4px;
-    }
-    
-    .ad-banner .promo-text p {
+    .top-ad-left .promo-label {
       font-size: 12px;
-      color: #6c757d;
+      color: #666;
+      margin-bottom: 2px;
     }
     
-    .ad-banner .promo-btn {
-      background: #0d6efd;
+    .top-ad-left h3 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #111;
+      margin-bottom: 10px;
+    }
+    
+    .top-ad-left .btn-kup {
+      background: #007aff;
       color: #fff;
       border: none;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
     
-    .content {
-      padding: 24px 20px;
+    .top-ad-left .fineprint {
+      font-size: 9px;
+      color: #999;
+      margin-top: 8px;
+      line-height: 1.3;
     }
     
-    .date-label {
+    .top-ad-right {
+      width: 140px;
+      background: linear-gradient(180deg, #f8f9fa 0%, #eef1f4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .top-ad-right .products {
+      display: flex;
+      gap: 4px;
+      transform: scale(0.85);
+    }
+    
+    .vacuum {
+      width: 28px;
+      height: 90px;
+      background: #333;
+      border-radius: 6px 6px 3px 3px;
+      position: relative;
+    }
+    
+    .vacuum::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 12px;
+      background: #555;
+      border-radius: 4px 4px 0 0;
+    }
+    
+    .vacuum.red { background: linear-gradient(180deg, #c41e3a, #8b0000); }
+    .vacuum.blue { background: linear-gradient(180deg, #1a3a6b, #0d1f3c); }
+    .vacuum.black { background: linear-gradient(180deg, #2a2a2a, #111); }
+    
+    .big-10 {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 42px;
+      font-weight: 800;
+      color: rgba(0,122,255,0.25);
+      line-height: 1;
+    }
+    
+    /* Main content */
+    .main {
+      background: #fff;
+      padding: 20px 18px 24px;
+    }
+    
+    .date {
       font-size: 14px;
-      color: #6c757d;
-      margin-bottom: 16px;
+      color: #8e8e93;
+      margin-bottom: 14px;
     }
     
-    .results-title {
+    .title {
       font-size: 22px;
       font-weight: 700;
       margin-bottom: 12px;
-      color: #212529;
+      color: #000;
     }
     
-    .results-text {
+    .result-line {
       font-size: 16px;
-      margin-bottom: 8px;
-      color: #343a40;
+      color: #1c1c1e;
+      margin-bottom: 6px;
     }
     
-    .results-time {
+    .time-line {
       font-size: 16px;
-      margin-bottom: 20px;
-      color: #343a40;
+      color: #1c1c1e;
+      margin-bottom: 22px;
     }
     
-    .score-display {
+    .score-big {
       text-align: center;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      margin: 24px 0;
-      color: #212529;
-      padding: 12px;
-      background: #f8f9fa;
-      border-radius: 10px;
+      color: #000;
+      margin: 8px 0 28px;
+      letter-spacing: -0.2px;
     }
     
-    .score-display .percent {
-      color: #198754;
-    }
-    
-    .buttons {
+    /* Buttons */
+    .btns {
       display: flex;
-      gap: 12px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
     }
     
     .btn {
       flex: 1;
-      min-width: 140px;
-      padding: 12px 20px;
+      padding: 13px 12px;
       border: none;
-      border-radius: 24px;
+      border-radius: 22px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: opacity 0.15s;
     }
     
-    .btn-primary {
-      background: #0d6efd;
+    .btn:active {
+      opacity: 0.75;
+    }
+    
+    .btn-dark {
+      background: #1c1c1e;
       color: #fff;
     }
     
-    .btn-primary:hover {
-      background: #0b5ed7;
-    }
-    
-    .btn-secondary {
-      background: #212529;
+    .btn-dark-alt {
+      background: #2c2c2e;
       color: #fff;
     }
     
-    .btn-secondary:hover {
-      background: #343a40;
-    }
-    
-    .inputs-section {
-      background: #f8f9fa;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 24px;
-      border: 1px solid #e9ecef;
-    }
-    
-    .inputs-section h3 {
-      font-size: 16px;
-      margin-bottom: 16px;
-      color: #212529;
-    }
-    
-    .input-group {
-      margin-bottom: 14px;
-    }
-    
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #495057;
-      margin-bottom: 6px;
-    }
-    
-    .input-group input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid #ced4da;
-      border-radius: 8px;
-      font-size: 16px;
-      transition: border-color 0.2s;
-    }
-    
-    .input-group input:focus {
-      outline: none;
-      border-color: #0d6efd;
-      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
-    }
-    
-    .input-row {
-      display: flex;
-      gap: 12px;
-    }
-    
-    .input-row .input-group {
-      flex: 1;
-    }
-    
+    /* Bottom job ad - Ergo style */
     .job-ad {
+      margin: 20px 14px 16px;
       background: #fff;
-      border: 1px solid #e9ecef;
       border-radius: 12px;
       overflow: hidden;
-      margin-top: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.08);
     }
     
     .job-ad-header {
       background: #0d9488;
       color: #fff;
-      padding: 10px 16px;
+      padding: 11px 16px;
       font-size: 14px;
       font-weight: 600;
     }
@@ -250,43 +239,60 @@
       padding: 16px;
       display: flex;
       gap: 14px;
-      align-items: center;
+      align-items: flex-start;
     }
     
-    .job-ad-body img {
-      width: 70px;
-      height: 70px;
+    .job-photo {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      object-fit: cover;
-      background: #e9ecef;
+      background: linear-gradient(135deg, #64748b, #334155);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 26px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
     }
     
-    .job-ad-text h4 {
-      font-size: 15px;
+    .job-photo::after {
+      content: '👨‍💼';
+      font-size: 38px;
+      position: absolute;
+    }
+    
+    .job-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
       margin-bottom: 4px;
-      color: #212529;
+      line-height: 1.3;
     }
     
-    .job-ad-text p {
+    .job-text p {
       font-size: 13px;
-      color: #6c757d;
+      color: #666;
+      line-height: 1.35;
     }
     
-    .job-ad-footer {
+    .job-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 16px;
-      border-top: 1px solid #e9ecef;
-      background: #f8f9fa;
+      border-top: 1px solid #f0f0f0;
+      background: #fafafa;
     }
     
-    .job-ad-footer span {
+    .job-footer span {
       font-size: 13px;
-      color: #495057;
+      color: #555;
     }
     
-    .job-ad-footer button {
+    .job-footer .btn-more {
       background: #0d9488;
       color: #fff;
       border: none;
@@ -297,165 +303,283 @@
       cursor: pointer;
     }
     
-    .footer {
+    /* Footer */
+    .page-footer {
       text-align: center;
-      padding: 16px;
+      padding: 14px 16px 28px;
       font-size: 12px;
-      color: #adb5bd;
-      border-top: 1px solid #e9ecef;
+      color: #8e8e93;
+    }
+    
+    .page-footer .domain {
+      display: inline-block;
+      background: #e5e5ea;
+      color: #636366;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    
+    /* Edit panel (hidden by default) */
+    .edit-panel {
+      display: none;
+      background: #f2f2f7;
+      padding: 16px 14px 24px;
+      border-top: 1px solid #e5e5ea;
+    }
+    
+    .edit-panel.show {
+      display: block;
+    }
+    
+    .edit-panel h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #1c1c1e;
+    }
+    
+    .edit-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    
+    .edit-field {
+      flex: 1;
+    }
+    
+    .edit-field label {
+      display: block;
+      font-size: 12px;
+      color: #8e8e93;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .edit-field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d1d6;
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      color: #000;
+    }
+    
+    .edit-field input:focus {
+      outline: none;
+      border-color: #007aff;
+    }
+    
+    .edit-full {
+      margin-bottom: 12px;
+    }
+    
+    .edit-full label {
+      display: block;
+      font-size: 12px;
+      color: #8e8e93;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .edit-full input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d1d6;
+      border-radius: 10px;
+      font-size: 16px;
       background: #fff;
     }
     
-    .footer a {
-      color: #6c757d;
-      text-decoration: none;
+    .edit-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
     }
     
-    @media (max-width: 480px) {
-      .content {
-        padding: 20px 16px;
-      }
-      .buttons {
-        flex-direction: column;
-      }
-      .btn {
-        width: 100%;
-      }
+    .edit-actions .btn {
+      padding: 12px;
+      font-size: 15px;
+    }
+    
+    .btn-blue {
+      background: #007aff;
+      color: #fff;
+    }
+    
+    .btn-gray {
+      background: #e5e5ea;
+      color: #1c1c1e;
     }
   </style>
 </head>
 <body>
+
+  <!-- Status bar -->
   <div class="status-bar">
-    <span class="time" id="statusTime">12:02</span>
-    <div class="icons">
+    <span id="clock">12:02</span>
+    <div class="right">
       <span>5G</span>
-      <span>●</span>
+      <span style="font-size:11px">●●●</span>
       <span>65</span>
     </div>
   </div>
 
-  <div class="container">
-    <div class="ad-banner">
-      <div class="promo">
-        <div class="promo-text">
-          <h3>Przygotuj się lepiej do egzaminu</h3>
-          <p>Sprawdź swoje wyniki i śledź postępy w nauce</p>
-        </div>
-        <button class="promo-btn">Sprawdź</button>
+  <!-- Top ad (Bosch-like) -->
+  <div class="top-ad">
+    <div class="top-ad-inner">
+      <div class="top-ad-left">
+        <div class="promo-label">Promocja odkurzaczy</div>
+        <h3>Unlimited, zarejestruj go, zostaw opinię i odbierz prezent*!</h3>
+        <button class="btn-kup">Kup teraz</button>
+        <div class="fineprint">*Promocja trwa od 02.11.2026 r. do 31.12.2026 r. lub do wyczerpania puli nagród. Szczegóły w regulaminie.</div>
       </div>
-    </div>
-
-    <div class="content">
-      <div class="date-label" id="dateLabel">grudzień 2026</div>
-      
-      <h1 class="results-title">Wyniki</h1>
-      
-      <p class="results-text" id="resultsText">
-        udzielono odpowiedzi dobrze na <strong id="correctDisplay">0</strong> z <strong id="totalDisplay">0</strong>
-      </p>
-      
-      <p class="results-time">
-        Twój czas: <strong id="timeDisplay">00:00:00</strong>
-      </p>
-      
-      <div class="score-display">
-        Zdobyłeś <span id="scorePoints">0</span> z <span id="scoreTotal">0</span> punktów, 
-        (<span class="percent" id="percentDisplay">0%</span>)
+      <div class="top-ad-right">
+        <div class="products">
+          <div class="vacuum red"></div>
+          <div class="vacuum blue"></div>
+          <div class="vacuum black"></div>
+        </div>
+        <div class="big-10">10</div>
       </div>
-      
-      <div class="buttons">
-        <button class="btn btn-primary" onclick="resetForm()">Nowy test</button>
-        <button class="btn btn-secondary" onclick="toggleInputs()">Edytuj wyniki</button>
-      </div>
-      
-      <div class="inputs-section" id="inputsSection">
-        <h3>Wprowadź swoje wyniki</h3>
-        
-        <div class="input-row">
-          <div class="input-group">
-            <label for="correct">Poprawne odpowiedzi</label>
-            <input type="number" id="correct" min="0" value="34" oninput="calculate()">
-          </div>
-          <div class="input-group">
-            <label for="total">Wszystkie pytania</label>
-            <input type="number" id="total" min="1" value="40" oninput="calculate()">
-          </div>
-        </div>
-        
-        <div class="input-group">
-          <label for="timeInput">Czas (HH:MM:SS)</label>
-          <input type="text" id="timeInput" value="00:15:17" placeholder="00:15:17" oninput="updateTime()">
-        </div>
-        
-        <div class="input-group">
-          <label for="monthYear">Miesiąc / rok</label>
-          <input type="text" id="monthYear" value="grudzień 2026" oninput="updateDate()">
-        </div>
-      </div>
-      
-      <div class="job-ad">
-        <div class="job-ad-header">Centrum Rozwoju Kompetencji</div>
-        <div class="job-ad-body">
-          <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;color:white;font-size:28px;font-weight:700;">CR</div>
-          <div class="job-ad-text">
-            <h4>Znajdź pracę, która Cię motywuje</h4>
-            <p>Nowe oferty dla absolwentów i specjalistów</p>
-          </div>
-        </div>
-        <div class="job-ad-footer">
-          <span>Oferty pracy online</span>
-          <button>Zobacz więcej</button>
-        </div>
-      </div>
-    </div>
-    
-    <div class="footer">
-      © 2026 – Kalkulator Wyników · <a href="#">wyniki-testu.pl</a>
     </div>
   </div>
 
+  <!-- Results -->
+  <div class="main">
+    <div class="date" id="dateLabel">styczeń 2021</div>
+    
+    <h1 class="title">Wyniki</h1>
+    
+    <p class="result-line">
+      udzielono odpowiedzi dobrze na <strong id="correctDisplay">34</strong> z <strong id="totalDisplay">40</strong>
+    </p>
+    
+    <p class="time-line">
+      Twój czas: <strong id="timeDisplay">00:15:17</strong>
+    </p>
+    
+    <div class="score-big">
+      Zdobyłeś <span id="scorePoints">34</span> z <span id="scoreTotal">40</span> punktów, (<span id="percentDisplay">85%</span>)
+    </div>
+    
+    <div class="btns">
+      <button class="btn btn-dark" onclick="resetAll()">Nowy test</button>
+      <button class="btn btn-dark-alt" onclick="toggleEdit()">Widok pytań</button>
+    </div>
+  </div>
+
+  <!-- Edit panel (appears when clicking "Widok pytań") -->
+  <div class="edit-panel" id="editPanel">
+    <h3>Edytuj wyniki</h3>
+    
+    <div class="edit-row">
+      <div class="edit-field">
+        <label>Poprawne</label>
+        <input type="number" id="correct" value="34" min="0" oninput="recalc()">
+      </div>
+      <div class="edit-field">
+        <label>Wszystkie</label>
+        <input type="number" id="total" value="40" min="1" oninput="recalc()">
+      </div>
+    </div>
+    
+    <div class="edit-full">
+      <label>Czas (HH:MM:SS)</label>
+      <input type="text" id="timeInput" value="00:15:17" oninput="updateTime()">
+    </div>
+    
+    <div class="edit-full">
+      <label>Data (np. styczeń 2021)</label>
+      <input type="text" id="dateInput" value="styczeń 2021" oninput="updateDate()">
+    </div>
+    
+    <div class="edit-actions">
+      <button class="btn btn-blue" onclick="toggleEdit()">Gotowe</button>
+      <button class="btn btn-gray" onclick="resetAll()">Wyczyść</button>
+    </div>
+  </div>
+
+  <!-- Job ad -->
+  <div class="job-ad">
+    <div class="job-ad-header">Ergo Technology Services</div>
+    <div class="job-ad-body">
+      <div class="job-photo"></div>
+      <div class="job-text">
+        <h4>Discover the job that drives you</h4>
+        <p style="margin-top:6px;font-size:12px;color:#888;">Nowe oferty pracy na Pracuj.pl</p>
+      </div>
+    </div>
+    <div class="job-footer">
+      <span>Nowe oferty pracy na Pracuj.pl</span>
+      <button class="btn-more">Zobacz więcej</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    © 2026 - kwalifikacje w zawodzie
+    <div class="domain">kwalifikacjewzawodzie.pl</div>
+  </div>
+
   <script>
-    function calculate() {
-      const correct = parseInt(document.getElementById('correct').value) || 0;
-      const total = parseInt(document.getElementById('total').value) || 1;
+    function recalc() {
+      let correct = parseInt(document.getElementById('correct').value) || 0;
+      let total = parseInt(document.getElementById('total').value) || 1;
       
-      const safeCorrect = Math.max(0, Math.min(correct, total));
-      const safeTotal = Math.max(1, total);
-      
-      if (correct !== safeCorrect) {
-        document.getElementById('correct').value = safeCorrect;
+      if (correct > total) {
+        correct = total;
+        document.getElementById('correct').value = correct;
       }
+      if (total < 1) total = 1;
       
-      const percent = Math.round((safeCorrect / safeTotal) * 100);
+      const percent = Math.round((correct / total) * 100);
       
-      document.getElementById('correctDisplay').textContent = safeCorrect;
-      document.getElementById('totalDisplay').textContent = safeTotal;
-      document.getElementById('scorePoints').textContent = safeCorrect;
-      document.getElementById('scoreTotal').textContent = safeTotal;
+      document.getElementById('correctDisplay').textContent = correct;
+      document.getElementById('totalDisplay').textContent = total;
+      document.getElementById('scorePoints').textContent = correct;
+      document.getElementById('scoreTotal').textContent = total;
       document.getElementById('percentDisplay').textContent = percent + '%';
-      
-      const percentEl = document.getElementById('percentDisplay');
-      if (percent >= 80) {
-        percentEl.style.color = '#198754';
-      } else if (percent >= 50) {
-        percentEl.style.color = '#fd7e14';
-      } else {
-        percentEl.style.color = '#dc3545';
-      }
     }
     
     function updateTime() {
-      const val = document.getElementById('timeInput').value.trim();
-      document.getElementById('timeDisplay').textContent = val || '00:00:00';
+      document.getElementById('timeDisplay').textContent = 
+        document.getElementById('timeInput').value.trim() || '00:00:00';
     }
     
     function updateDate() {
-      const val = document.getElementById('monthYear').value.trim();
-      document.getElementById('dateLabel').textContent = val || '—';
+      document.getElementById('dateLabel').textContent = 
+        document.getElementById('dateInput').value.trim() || '—';
     }
     
-    function resetForm() {
+    function toggleEdit() {
+      document.getElementById('editPanel').classList.toggle('show');
+    }
+    
+    function resetAll() {
       document.getElementById('correct').value = 0;
       document.getElementById('total').value = 40;
       document.getElementById('timeInput').value = '00:00:00';
-      document.getElementById('monthYear').value =
+      document.getElementById('dateInput').value = 'styczeń 2021';
+      recalc();
+      updateTime();
+      updateDate();
+    }
+    
+    // Live clock
+    function tick() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = h + ':' + m;
+    }
+    
+    tick();
+    setInterval(tick, 30000);
+    recalc();
+  </script>
+</body>
+</html>
